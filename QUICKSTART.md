@@ -2,19 +2,21 @@
 
 ## Installation & Running
 
-### Step 1: First Time Setup
+### macOS / Linux
+
 ```bash
 cd gacha_record
 chmod +x launcher.sh setup.sh
 ./setup.sh
-```
-
-### Step 2: Start the App
-```bash
 ./launcher.sh
 ```
 
-Your browser will open automatically at: **http://127.0.0.1:5173**
+### Windows
+
+1. Double-click `setup.bat`
+2. Double-click `launcher.bat`
+
+Then open: **http://127.0.0.1:5173**
 
 ### Step 3: Using the App
 

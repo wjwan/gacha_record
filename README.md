@@ -18,7 +18,9 @@ A unified web-based gacha pull tracker for Nihility Twelve Echoes. Combines scre
 
 ## Quick Start
 
-### 1. First Time Setup
+### macOS / Linux
+
+#### 1. First Time Setup
 
 ```bash
 cd gacha_record
@@ -26,15 +28,31 @@ chmod +x launcher.sh setup.sh
 ./setup.sh
 ```
 
-### 2. Start the Server
-
-Double-click `launcher.sh` or run in terminal:
+#### 2. Start the Server
 
 ```bash
 ./launcher.sh
 ```
 
-The browser will automatically open at `http://127.0.0.1:5173`
+### Windows
+
+#### 1. First Time Setup
+
+Double-click `setup.bat` or run in Command Prompt:
+
+```cmd
+setup.bat
+```
+
+#### 2. Start the Server
+
+Double-click `launcher.bat` or run in Command Prompt:
+
+```cmd
+launcher.bat
+```
+
+The browser will open at `http://127.0.0.1:5173`
 
 ### 3. Use the App
 
