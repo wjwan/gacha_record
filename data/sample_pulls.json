@@ -1,0 +1,55 @@
+{
+  "limited": {
+    "pool_type": "limited",
+    "total_pulls": 45,
+    "records": [
+      {
+        "timestamp": "2024-01-15 10:30:00",
+        "name": "Character Name 1",
+        "rarity": "gold",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-15 11:15:00",
+        "name": "Item Name 2",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-15 12:00:00",
+        "name": "Item Name 3",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "limited"
+      }
+    ]
+  },
+  "standard": {
+    "pool_type": "standard",
+    "total_pulls": 32,
+    "records": [
+      {
+        "timestamp": "2024-01-14 20:00:00",
+        "name": "Standard Character",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "standard"
+      }
+    ]
+  },
+  "arc": {
+    "pool_type": "arc",
+    "total_pulls": 28,
+    "records": [
+      {
+        "timestamp": "2024-01-13 15:30:00",
+        "name": "Weapon Name",
+        "rarity": "gold",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha Record - 抽卡统计</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">✨ 抽卡记录分析</h1>
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="upload">
+                        📤 上传处理
+                    </button>
+                    <button class="tab-btn" data-tab="stats">
+                        📊 统计分析
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab 1: Upload & Process -->
+        <div id="upload-tab" class="tab-content active">
+            <div class="upload-container">
+                <!-- Pool Type Selector -->
+                <div class="pool-selector">
+                    <label>选择卡池类型：</label>
+                    <div class="pool-buttons">
+                        <button class="pool-btn active" data-pool="limited">限定卡池</button>
+                        <button class="pool-btn" data-pool="standard">常驻卡池</button>
+                        <button class="pool-btn" data-pool="arc">弧盘池</button>
+                    </div>
+                </div>
+
+                <!-- File Upload -->
+                <div class="upload-section">
+                    <div class="upload-box" id="upload-box">
+                        <input type="file" id="file-input" multiple accept="image/*" hidden>
+                        <div class="upload-icon">📸</div>
+                        <p class="upload-text">点击或拖拽上传截图</p>
+                        <p class="upload-hint">支持 PNG, JPG, JPEG, BMP</p>
+                    </div>
+                    <div id="file-list" class="file-list"></div>
+                </div>
+
+                <!-- Optional: Append Previous JSON -->
+                <div class="append-section">
+                    <details>
+                        <summary>📋 追加历史记录（可选）</summary>
+                        <div class="append-content">
+                            <p>上传之前导出的 JSON 文件，可自动合并记录</p>
+                            <input type="file" id="json-input" accept=".json" hidden>
+                            <button class="btn btn-secondary" onclick="document.getElementById('json-input').click()">
+                                选择 JSON 文件
+                            </button>
+                            <div id="json-status" class="status-text"></div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Upload Progress -->
+                <div id="upload-progress" class="progress-section" hidden>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text" class="progress-text">处理中...</p>
+                </div>
+
+                <!-- Status Messages -->
+                <div id="upload-status" class="status-message"></div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button id="upload-btn" class="btn btn-primary" disabled>
+                        🚀 开始处理
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        🗑️ 清空
+                    </button>
+                </div>
+
+                <!-- Current Records Display -->
+                <div id="records-display" class="records-section" hidden>
+                    <h3>已提取记录</h3>
+                    <div id="records-list" class="records-list"></div>
+                    <button id="export-btn" class="btn btn-success">
+                        💾 导出 JSON
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Statistics -->
+        <div id="stats-tab" class="tab-content">
+            <div class="stats-container">
+                <!-- Import JSON -->
+                <div class="import-section">
+                    <input type="file" id="stats-json-input" accept=".json" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('stats-json-input').click()">
+                        📁 导入 manifest.json
+                    </button>
+                    <div id="import-status" class="status-text"></div>
+                </div>
+
+                <!-- Pool Tabs -->
+                <div id="pool-tabs" class="pool-tabs" hidden>
+                    <button class="pool-tab active" data-stats-pool="limited">限定卡池</button>
+                    <button class="pool-tab" data-stats-pool="standard">常驻卡池</button>
+                    <button class="pool-tab" data-stats-pool="arc">弧盘池</button>
+                </div>
+
+                <!-- Stats Content -->
+                <div id="stats-content" class="stats-content" hidden>
+                    <!-- Top Statistics -->
+                    <div id="pool-top-grid" class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">总抽数</div>
+                            <div class="stat-value" id="total-pulls">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">金色</div>
+                            <div class="stat-value gold" id="gold-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">紫色</div>
+                            <div class="stat-value purple" id="purple-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">灰色</div>
+                            <div class="stat-value gray" id="gray-count">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="charts-section">
+                        <div class="chart-container">
+                            <h3>稀有度分布</h3>
+                            <canvas id="rarity-chart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>抽卡趋势</h3>
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Item Rankings -->
+                    <div class="rankings-section">
+                        <!-- Character/Weapon Tabs -->
+                        <div class="item-tabs">
+                            <button class="item-tab active" data-item-type="character">角色</button>
+                            <button class="item-tab" data-item-type="weapon">武器</button>
+                        </div>
+
+                        <!-- Character Grid -->
+                        <div id="character-grid" class="item-grid">
+                            <h3>获取最多的角色</h3>
+                            <div id="character-list" class="item-list"></div>
+                        </div>
+
+                        <!-- Weapon Grid -->
+                        <div id="weapon-grid" class="item-grid" hidden>
+                            <h3>获取最多的武器</h3>
+                            <div id="weapon-list" class="item-list"></div>
+                        </div>
+
+                        <!-- Rankings Table -->
+                        <div class="ranking-table-wrapper">
+                            <h3>详细排名</h3>
+                            <div id="ranking-table" class="ranking-table"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="stats-empty" class="empty-state">
+                    <p>👈 请先导入 manifest.json 开始分析</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="static/app.js"></script>
+</body>
+</html>
