@@ -59,7 +59,7 @@ echo -e "${YELLOW}Press Ctrl+C to stop the server${NC}"
 echo ""
 
 # Start the server
-cd backend
-python3 -m uvicorn app:app --host 127.0.0.1 --port 5173 --reload
+# Stay in project root for proper Python imports
+python3 -m uvicorn backend.app:app --host 127.0.0.1 --port 5173 --reload
 
 deactivate
