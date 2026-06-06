@@ -1,26 +1,61 @@
 {
   "limited": {
     "pool_type": "limited",
-    "total_pulls": 45,
+    "total_pulls": 8,
     "records": [
       {
-        "timestamp": "2024-01-15 10:30:00",
-        "name": "Character Name 1",
+        "timestamp": "2024-01-01 10:30:00",
+        "name": "角色·小吱",
         "rarity": "gold",
         "item_type": "character",
         "pool_type": "limited"
       },
       {
-        "timestamp": "2024-01-15 11:15:00",
-        "name": "Item Name 2",
+        "timestamp": "2024-01-01 11:15:00",
+        "name": "角色·九原",
         "rarity": "purple",
         "item_type": "character",
         "pool_type": "limited"
       },
       {
-        "timestamp": "2024-01-15 12:00:00",
-        "name": "Item Name 3",
-        "rarity": "gray",
+        "timestamp": "2024-01-01 14:00:00",
+        "name": "Purple Item 3",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-01 15:00:00",
+        "name": "Purple Item 4",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-01 16:00:00",
+        "name": "Purple Item 5",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-01 17:00:00",
+        "name": "Purple Item 6",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-01 18:00:00",
+        "name": "Purple Item 7",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "limited"
+      },
+      {
+        "timestamp": "2024-01-01 20:00:00",
+        "name": "角色·达芙蒂尔",
+        "rarity": "gold",
         "item_type": "character",
         "pool_type": "limited"
       }
@@ -28,12 +63,82 @@
   },
   "standard": {
     "pool_type": "standard",
-    "total_pulls": 32,
+    "total_pulls": 11,
     "records": [
       {
-        "timestamp": "2024-01-14 20:00:00",
-        "name": "Standard Character",
+        "timestamp": "2024-01-01 00:00:00",
+        "name": "Standard Item 0",
         "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 01:00:00",
+        "name": "Standard Item 1",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 02:00:00",
+        "name": "Standard Item 2",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 03:00:00",
+        "name": "Standard Item 3",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 04:00:00",
+        "name": "Standard Item 4",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 05:00:00",
+        "name": "Standard Item 5",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 06:00:00",
+        "name": "Standard Item 6",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 07:00:00",
+        "name": "Standard Item 7",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 08:00:00",
+        "name": "Standard Item 8",
+        "rarity": "gray",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 09:00:00",
+        "name": "Standard Item 9",
+        "rarity": "purple",
+        "item_type": "character",
+        "pool_type": "standard"
+      },
+      {
+        "timestamp": "2024-01-01 15:00:00",
+        "name": "角色·法帝娅",
+        "rarity": "gold",
         "item_type": "character",
         "pool_type": "standard"
       }
@@ -41,12 +146,75 @@
   },
   "arc": {
     "pool_type": "arc",
-    "total_pulls": 28,
+    "total_pulls": 10,
     "records": [
       {
-        "timestamp": "2024-01-13 15:30:00",
-        "name": "Weapon Name",
+        "timestamp": "2024-01-01 12:00:00",
+        "name": "倾世之雨",
         "rarity": "gold",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-02 12:00:00",
+        "name": "银河暂留",
+        "rarity": "gold",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-03 12:00:00",
+        "name": "茶花会",
+        "rarity": "gold",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-04 12:00:00",
+        "name": "极速之绵",
+        "rarity": "gold",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-05 12:00:00",
+        "name": "漆黑青春妄想",
+        "rarity": "gold",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-01 13:00:00",
+        "name": "Gray Weapon 0",
+        "rarity": "gray",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-02 13:00:00",
+        "name": "Gray Weapon 1",
+        "rarity": "gray",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-03 13:00:00",
+        "name": "Gray Weapon 2",
+        "rarity": "gray",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-04 13:00:00",
+        "name": "Gray Weapon 3",
+        "rarity": "gray",
+        "item_type": "weapon",
+        "pool_type": "arc"
+      },
+      {
+        "timestamp": "2024-01-05 13:00:00",
+        "name": "Gray Weapon 4",
+        "rarity": "gray",
         "item_type": "weapon",
         "pool_type": "arc"
       }
