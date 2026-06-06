@@ -9,6 +9,7 @@ import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 
 from backend.models import PullRecord, PoolType, RarityType
+from backend.utils.data_manager import CatalogManager
 
 
 class GachaOCR:
@@ -16,6 +17,7 @@ class GachaOCR:
 
     def __init__(self):
         self.ocr = RapidOCR()
+        self.catalog = CatalogManager()
         self.rarity_patterns = {
             "gold": r"[金5星★5]",
             "purple": r"[紫4星★4]",
@@ -45,6 +47,21 @@ class GachaOCR:
             print(f"OCR extraction error: {e}")
             return []
 
+    def determine_rarity(self, name: str, extracted_texts: list[dict]) -> RarityType:
+        """Determine item rarity from name and text patterns"""
+        # First, check if item is in golden items list
+        if self.catalog.is_golden(name):
+            return "gold"
+        
+        # Fall back to pattern matching in extracted text
+        full_text = " ".join([item["text"] for item in extracted_texts])
+        
+        for rare_type, pattern in self.rarity_patterns.items():
+            if re.search(pattern, full_text):
+                return rare_type
+        
+        return "gray"
+
     def parse_pull_record(
         self,
         extracted_texts: list[dict],
@@ -68,22 +85,30 @@ class GachaOCR:
 
             timestamp = f"{timestamp_match.group(1)} {timestamp_match.group(2)}"
 
-            # Determine rarity
-            rarity: RarityType = "gray"
-            for rare_type, pattern in self.rarity_patterns.items():
-                if re.search(pattern, full_text):
-                    rarity = rare_type
-                    break
-
-            # Extract item name (longest continuous text block)
+            # Extract item name (longest high-confidence text block)
             name_candidates = [
                 item["text"] for item in extracted_texts
                 if len(item["text"]) > 2 and item["confidence"] > 0.7
             ]
-            name = name_candidates[0] if name_candidates else "Unknown"
+            if not name_candidates:
+                return None
+            
+            name = name_candidates[0]
 
-            # Determine item type based on pool
-            item_type = "weapon" if pool_type == "arc" else "character"
+            # Determine rarity using catalog
+            rarity = self.determine_rarity(name, extracted_texts)
+
+            # Determine item type based on pool and catalog
+            if pool_type == "arc":
+                item_type = "weapon"
+            else:
+                # Check if name matches a known character or weapon
+                if self.catalog.get_character(name):
+                    item_type = "character"
+                elif self.catalog.get_weapon(name):
+                    item_type = "weapon"
+                else:
+                    item_type = "character"  # Default
 
             return PullRecord(
                 timestamp=timestamp,

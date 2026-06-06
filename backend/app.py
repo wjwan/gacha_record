@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from pathlib import Path
 
 from backend.ocr.extractor import GachaOCR
-from backend.utils.data_manager import GachaDataManager
+from backend.utils.data_manager import GachaDataManager, CatalogManager
 from backend.models import PoolType
 
 # Initialize FastAPI app
